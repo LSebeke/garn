@@ -142,8 +142,10 @@
             type="button"
             onmousedown={(e) => e.preventDefault()}
             onclick={() => run('connection.cycleType')}
-            data-garn-cycle-type>⟳</button
+            data-garn-cycle-type
           >
+            ⟳
+          </button>
         {/if}
       </div>
     {:else}

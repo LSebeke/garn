@@ -39,8 +39,10 @@
         e.stopPropagation();
         onpick(entry);
       }}
-      data-garn-menu-item={entry.key}>{localize(entry.label)}</button
+      data-garn-menu-item={entry.key}
     >
+      {localize(entry.label)}
+    </button>
   {/each}
 </div>
 

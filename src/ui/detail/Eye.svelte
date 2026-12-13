@@ -24,8 +24,9 @@
   )}
   {onclick}
   data-garn-eye={on ? 'on' : 'off'}
-  ><i class="fa-solid {on ? 'fa-eye' : 'fa-eye-slash'}"></i></button
 >
+  <i class="fa-solid {on ? 'fa-eye' : 'fa-eye-slash'}"></i>
+</button>
 
 <style>
   .eye {

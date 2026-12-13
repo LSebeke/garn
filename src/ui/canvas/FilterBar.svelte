@@ -114,8 +114,10 @@
         type="button"
         aria-label={ctx.localize('GARN.Filter.Clear')}
         onclick={() => remove(chip)}
-        data-garn-action="filter-remove">×</button
+        data-garn-action="filter-remove"
       >
+        ×
+      </button>
     </span>
   {/each}
   {#if expanded}
@@ -141,9 +143,9 @@
       {/each}
     </select>
   {/if}
-  <span class="count" data-garn-filter-count
-    >{fmt('GARN.Filter.Shown', { n: result.visible.size, m: result.total })}</span
-  >
+  <span class="count" data-garn-filter-count>
+    {fmt('GARN.Filter.Shown', { n: result.visible.size, m: result.total })}
+  </span>
   {#if result.active || expanded}
     <button type="button" onclick={() => run('filter.clear', {})} data-garn-action="filter-clear">
       {ctx.localize('GARN.Filter.Clear')}

@@ -69,9 +69,9 @@
             onclick={() => command('picker.source', { id: source.id })}
             data-garn-picker-source={source.id}
           >
-            <span class="name" title={source.label}
-              >{source.label ?? localize('GARN.Picker.All')}</span
-            >
+            <span class="name" title={source.label}>
+              {source.label ?? localize('GARN.Picker.All')}
+            </span>
             <span class="count">{source.count}</span>
           </button>
         </li>

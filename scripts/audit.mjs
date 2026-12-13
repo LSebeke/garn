@@ -8,9 +8,10 @@ import { pathToFileURL } from 'node:url';
 
 /** @type {Record<string, { pkg: string, reason: string }>} */
 export const REVIEWED = {
-  'GHSA-g3hv-75wg-m249': {
-    pkg: 'minimatch',
-    reason: 'eslint and typescript-eslint match our own lint globs; not in dist/',
+  'GHSA-37g9-w4hg-h9qr': {
+    pkg: 'ws',
+    reason:
+      'pinned ~8.21 by socket.io-adapter and engine.io-client under fvtt-types (type declarations only); never imported, not in dist/',
   },
   'GHSA-rmmh-p597-ppvv': {
     pkg: 'showdown',

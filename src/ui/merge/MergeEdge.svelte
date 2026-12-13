@@ -67,8 +67,10 @@
         class="garn-merge-edge-label"
         style:color={stroke}
         data-garn-merge-edge={id}
-        data-garn-merge-badge={data?.badge}>{text}{data?.open ? ` (${data.open}!)` : ''}</span
+        data-garn-merge-badge={data?.badge}
       >
+        {text}{data?.open ? ` (${data.open}!)` : ''}
+      </span>
     </EdgeLabel>
   {/if}
 {/if}

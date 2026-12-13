@@ -54,8 +54,10 @@
         type="button"
         title={ctx.localize('GARN.Canvas.Ungroup')}
         onclick={() => ctx.run('canvas.ungroup', { groupId: id }).catch(fail)}
-        data-garn-ungroup={id}>×</button
+        data-garn-ungroup={id}
       >
+        ×
+      </button>
     {/if}
   </div>
 </div>
