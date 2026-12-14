@@ -157,15 +157,17 @@
       <div class="chips">
         {#each badges as b (b)}
           {#if countOf(b) && (b !== 'canonOnly' || showCanonOnly)}
-            <span class="chip {b}" data-garn-merge-count={b}
-              >{t(`GARN.Merge.Badge.${b}`)} {countOf(b)}</span
-            >
+            <span class="chip {b}" data-garn-merge-count={b}>
+              {t(`GARN.Merge.Badge.${b}`)}
+              {countOf(b)}
+            </span>
           {/if}
         {/each}
         {#if view.counts.moves}
-          <span class="chip layout" data-garn-merge-moves={view.counts.moves}
-            >{view.counts.moves} {t('GARN.Merge.Layout')}</span
-          >
+          <span class="chip layout" data-garn-merge-moves={view.counts.moves}>
+            {view.counts.moves}
+            {t('GARN.Merge.Layout')}
+          </span>
         {/if}
       </div>
       <span class="grow"></span>
@@ -239,14 +241,18 @@
                 type="button"
                 class:sel={sel === keep}
                 onclick={() => pickWhole(record, keep)}
-                data-garn-merge-whole="keep">{t('GARN.Merge.Keep')}</button
+                data-garn-merge-whole="keep"
               >
+                {t('GARN.Merge.Keep')}
+              </button>
               <button
                 type="button"
                 class:sel={sel === drop}
                 onclick={() => pickWhole(record, drop)}
-                data-garn-merge-whole="delete">{t('GARN.Merge.Delete')}</button
+                data-garn-merge-whole="delete"
               >
+                {t('GARN.Merge.Delete')}
+              </button>
             </div>
           {/if}
 
@@ -279,15 +285,15 @@
     </div>
 
     <footer class="bar">
-      <span class="muted"
-        >{t(
+      <span class="muted">
+        {t(
           join
             ? 'GARN.Merge.JoinFooter'
             : view.draft.kind === 'canonEdit'
               ? 'GARN.Merge.CanonEditFooter'
               : 'GARN.Merge.Footer',
-        )}</span
-      >
+        )}
+      </span>
       <span class="grow"></span>
       <button type="button" onclick={() => run('merge.cancel')} data-garn-merge-cancel>
         {t('GARN.Commands.merge.cancel')}
@@ -322,9 +328,9 @@
       <span class="chip canon by" data-garn-merge-by>{by(row.by)}</span>
     {/if}
     {#if side === 'theirs' && row.from}
-      <span class="chip adv by" data-garn-merge-from
-        >{t('GARN.Merge.From', { name: row.from })}</span
-      >
+      <span class="chip adv by" data-garn-merge-from>
+        {t('GARN.Merge.From', { name: row.from })}
+      </span>
     {/if}
   </td>
 {/snippet}
@@ -377,8 +383,10 @@
                     class="ghost"
                     onclick={() =>
                       (editing = { recordId: r.id, field: row.field, text: combinedText(row) })}
-                    data-garn-merge-combine>✎ {t('GARN.Merge.WriteCombined')}</button
+                    data-garn-merge-combine
                   >
+                    ✎ {t('GARN.Merge.WriteCombined')}
+                  </button>
                 {/if}
               {/if}
             </td>

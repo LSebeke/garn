@@ -188,8 +188,10 @@
         disabled={!ring.enabled}
         title={t('WorldDefault')}
         onclick={() => setColor(key, null)}
-        data-garn-image-color-clear={key}><i class="fa-solid fa-xmark"></i></button
+        data-garn-image-color-clear={key}
       >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
     {:else}
       <span class="hint">{t('WorldDefault')}</span>
     {/if}
@@ -211,8 +213,9 @@
       <div class="row">
         <img class="thumb" src={look.img || undefined} alt="" />
         <span class="path" title={look.img}>{look.img || '–'}</span>
-        <button type="button" onclick={pickSheet} data-garn-image-sheet-choose>{t('Choose')}</button
-        >
+        <button type="button" onclick={pickSheet} data-garn-image-sheet-choose>
+          {t('Choose')}
+        </button>
       </div>
     </DetailSection>
     <DetailSection title={t('TokenImage')} data-garn-image-token>
@@ -229,9 +232,9 @@
         <div class="row">
           <img class="thumb" src={look.token || undefined} alt="" />
           <span class="path" title={look.token}>{look.token || '–'}</span>
-          <button type="button" onclick={pickToken} data-garn-image-token-choose
-            >{t('Choose')}</button
-          >
+          <button type="button" onclick={pickToken} data-garn-image-token-choose>
+            {t('Choose')}
+          </button>
         </div>
       {/if}
       <label class="row">
@@ -349,8 +352,9 @@
         />
         <span class="value">{pose.scale.toFixed(2)}</span>
       </label>
-      <button type="button" class="reset" onclick={reset} data-garn-image-reset>{t('Reset')}</button
-      >
+      <button type="button" class="reset" onclick={reset} data-garn-image-reset>
+        {t('Reset')}
+      </button>
     </DetailSection>
     {#if look.restorable}
       <button
@@ -358,8 +362,10 @@
         class="reset"
         title={t('RestoreHint')}
         onclick={() => restore()}
-        data-garn-image-restore>{t('Restore')}</button
+        data-garn-image-restore
       >
+        {t('Restore')}
+      </button>
     {/if}
   {:else}
     <p class="hint">{ctx.localize('GARN.Detail.Gone')}</p>

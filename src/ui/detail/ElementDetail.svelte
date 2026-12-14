@@ -178,8 +178,10 @@
               class="icon"
               title={ctx.title('element.rename')}
               onclick={() => (naming = true)}
-              data-garn-detail-rename><i class="fa-solid fa-pencil"></i></button
+              data-garn-detail-rename
             >
+              <i class="fa-solid fa-pencil"></i>
+            </button>
           {/if}
         </div>
       {/if}
@@ -208,9 +210,10 @@
               class="image"
               onclick={() => run('element.openImageEditor', { id })}
               data-garn-detail-image-editor
-              ><i class="fa-solid fa-image"></i>
-              {ctx.title('element.openImageEditor')}</button
             >
+              <i class="fa-solid fa-image"></i>
+              {ctx.title('element.openImageEditor')}
+            </button>
           {/if}
         </div>
       </DetailSection>
@@ -247,8 +250,9 @@
                 if (row && e.dataTransfer) e.dataTransfer.setDragImage(row, 0, 0);
               }}
               ondragend={() => (dragging = over = undefined)}
-              ><i class="fa-solid fa-grip-vertical"></i></span
             >
+              <i class="fa-solid fa-grip-vertical"></i>
+            </span>
             {@render eye('infoBlock', block._id)}
             <input
               type="text"
@@ -272,16 +276,19 @@
               title={ctx.title('infoBlock.open')}
               onclick={() => run('infoBlock.open', { id: block._id })}
               data-garn-detail-block-open={block._id}
-              ><i class="fa-solid fa-arrow-up-right-from-square"></i></button
             >
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </button>
             <button
               type="button"
               class="icon danger"
               disabled={!canEdit}
               title={ctx.title('infoBlock.delete')}
               onclick={() => remove(block)}
-              data-garn-detail-block-delete={block._id}><i class="fa-solid fa-trash"></i></button
+              data-garn-detail-block-delete={block._id}
             >
+              <i class="fa-solid fa-trash"></i>
+            </button>
           </div>
           {#if block.appearance && element.img}
             <!-- v1.1 §G.4: the page's Garn-managed portrait, read-only; the editor has only the text. -->
@@ -307,8 +314,10 @@
           class="add"
           disabled={!canEdit}
           onclick={() => addBlock()}
-          data-garn-detail-add-block>{ctx.localize('GARN.Detail.AddInfoBlock')}</button
+          data-garn-detail-add-block
         >
+          {ctx.localize('GARN.Detail.AddInfoBlock')}
+        </button>
         {#if appearancePreset}
           <!-- v1.1 §C.2: the "+ Info Block" control offers the Appearance preset. -->
           <button
@@ -320,8 +329,10 @@
             aria-label={ctx.localize('GARN.Detail.AddPresets')}
             title={ctx.localize('GARN.Detail.AddPresets')}
             onclick={() => (presets = !presets)}
-            data-garn-detail-add-menu>▾</button
+            data-garn-detail-add-menu
           >
+            ▾
+          </button>
           {#if presets}
             <div class="presets" role="menu">
               <button
@@ -332,8 +343,10 @@
                   presets = false;
                   void addBlock('appearance');
                 }}
-                data-garn-detail-add-appearance>{ctx.localize('GARN.Detail.AddAppearance')}</button
+                data-garn-detail-add-appearance
               >
+                {ctx.localize('GARN.Detail.AddAppearance')}
+              </button>
             </div>
           {/if}
         {/if}
@@ -351,8 +364,10 @@
               class="icon"
               title={ctx.title('connection.openDetail')}
               onclick={() => run('connection.openDetail', { id: c.id })}
-              data-garn-detail-connection-open={c.id}><i class="fa-solid fa-pencil"></i></button
+              data-garn-detail-connection-open={c.id}
             >
+              <i class="fa-solid fa-pencil"></i>
+            </button>
           {/if}
         </div>
       {:else}
@@ -368,8 +383,10 @@
             disabled={entry.disabled}
             title={entry.hint ? ctx.localize(entry.hint) : undefined}
             onclick={() => pick(entry)}
-            data-garn-menu-item={entry.key}>{ctx.localize(entry.label)}</button
+            data-garn-menu-item={entry.key}
           >
+            {ctx.localize(entry.label)}
+          </button>
         {/each}
       </div>
     </DetailSection>

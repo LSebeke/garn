@@ -14,6 +14,12 @@ updates:
       # A beta build pinned to the Foundry version in module.json `compatibility`, with pixi.js
       # matched in package.json `overrides`. Bump all of them together, by hand.
       - dependency-name: fvtt-types
+      # svelte-check 4.8 accepts TypeScript ^7.1.0, not 7.0: skip 7.0 only, so 7.1 still gets a PR.
+      - dependency-name: typescript
+        versions: ['7.0.x']
+      # 2.0 drops useStore and the colorMode prop: migrate the canvases by hand.
+      - dependency-name: '@xyflow/svelte'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:

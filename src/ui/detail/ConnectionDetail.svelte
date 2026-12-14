@@ -64,8 +64,10 @@
     class="end"
     title={ctx.title('element.openDetail')}
     onclick={() => run('element.openDetail', { id: end })}
-    data-garn-connection-detail-end={role}>{name(end)}</button
+    data-garn-connection-detail-end={role}
   >
+    {name(end)}
+  </button>
 {/snippet}
 
 {#snippet header()}
@@ -86,8 +88,9 @@
     <DetailSection>
       <div class="row">
         {@render endpoint(connection.from, 'from')}
-        <span class="arrow" aria-hidden="true">{connection.direction === 'mutual' ? '↔' : '→'}</span
-        >
+        <span class="arrow" aria-hidden="true">
+          {connection.direction === 'mutual' ? '↔' : '→'}
+        </span>
         {@render endpoint(connection.to, 'to')}
       </div>
     </DetailSection>
@@ -129,9 +132,9 @@
         </select>
       </label>
       <div class="field">
-        <label for="garn-connection-direction-{id}"
-          >{ctx.localize('GARN.ConnectionDetail.Direction')}</label
-        >
+        <label for="garn-connection-direction-{id}">
+          {ctx.localize('GARN.ConnectionDetail.Direction')}
+        </label>
         <div class="row">
           <select
             id="garn-connection-direction-{id}"
@@ -150,9 +153,10 @@
             title={ctx.title('connection.flip')}
             onclick={() => run('connection.flip', { id })}
             data-garn-connection-detail-reverse
-            ><i class="fa-solid fa-right-left"></i>
-            {ctx.localize('GARN.ConnectionDetail.Reverse')}</button
           >
+            <i class="fa-solid fa-right-left"></i>
+            {ctx.localize('GARN.ConnectionDetail.Reverse')}
+          </button>
         </div>
       </div>
     </DetailSection>
@@ -174,8 +178,10 @@
         disabled={!ctx.available('connection.delete')}
         onclick={remove}
         data-garn-connection-detail-delete
-        ><i class="fa-solid fa-trash"></i> {ctx.title('connection.delete')}</button
       >
+        <i class="fa-solid fa-trash"></i>
+        {ctx.title('connection.delete')}
+      </button>
     </DetailSection>
   {:else}
     <p class="hint">{ctx.localize('GARN.ConnectionDetail.Gone')}</p>

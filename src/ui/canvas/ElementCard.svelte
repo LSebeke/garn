@@ -110,8 +110,10 @@
             e.stopPropagation();
             statusPrompt.ask(id);
           }}
-          data-garn-status={status}>{statusLabel}</button
+          data-garn-status={status}
         >
+          {statusLabel}
+        </button>
       {/if}
       <span class="spacer"></span>
       <button
@@ -128,8 +130,9 @@
         onclick={toggleReveal}
         ondblclick={(e) => e.stopPropagation()}
         data-garn-eye={revealed ? 'on' : 'off'}
-        ><i class="fa-solid {revealed ? 'fa-eye' : 'fa-eye-slash'}"></i></button
       >
+        <i class="fa-solid {revealed ? 'fa-eye' : 'fa-eye-slash'}"></i>
+      </button>
       <!-- Focus Pin (§10.2, §10.6): always shown in Focus View; like `p`. -->
       <button
         type="button"
@@ -141,8 +144,10 @@
           e.stopPropagation();
           ctx.run(data.pinned ? 'focus.unpin' : 'focus.pin', { ids: [id] }).catch(fail);
         }}
-        data-garn-pin={data.pinned ? 'pinned' : ''}><i class="fa-solid fa-thumbtack"></i></button
+        data-garn-pin={data.pinned ? 'pinned' : ''}
       >
+        <i class="fa-solid fa-thumbtack"></i>
+      </button>
     </div>
   </div>
   {#if data.filtered}
@@ -165,8 +170,10 @@
         e.stopPropagation();
         ctx.run('filter.expandBadge', { id }).catch(fail);
       }}
-      data-garn-badge={data.hidden}>+{data.hidden}</button
+      data-garn-badge={data.hidden}
     >
+      +{data.hidden}
+    </button>
   {/if}
   <!-- Edges float (spec 1.1 §A): ConnectionEdge attaches them on the facing side. Svelte Flow
        renders an edge only between Nodes with a Handle, so each card has one, hidden. -->
