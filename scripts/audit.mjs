@@ -11,7 +11,7 @@ export const REVIEWED = {
   'GHSA-37g9-w4hg-h9qr': {
     pkg: 'ws',
     reason:
-      'pinned ~8.21 by socket.io-adapter and engine.io-client under fvtt-types (type declarations only); never imported, not in dist/',
+      'engine.io-client 6.6.7 under fvtt-types (type declarations only) pins ws ~8.21; never imported, not in dist/. Fixed in engine.io-client 6.6.9: take it once past the 7-day cooldown (2026-12-18)',
   },
   'GHSA-rmmh-p597-ppvv': {
     pkg: 'showdown',
