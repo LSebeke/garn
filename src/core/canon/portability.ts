@@ -317,7 +317,7 @@ export async function importArchive(args: {
 
 /** Every file a Canon folder may hold (spec §11.1). Anything else in an archive is refused. */
 const CANON_PATH =
-  /^(canon\.json|refs\/main\.json|refs\/adventures\/[\w-]+\.json|commits\/[0-9a-f]{64}\.json|objects\/[0-9a-f]{2}\/[0-9a-f]{64}\.json|campaigns\/[\w-]+\/(campaign|revelation-map)\.json)$/;
+  /^(canon\.json|refs\/main\.json|refs\/adventures\/[\w-]+\.json|commits\/[0-9a-f]{64}\.json|objects\/[0-9a-f]{2}\/[0-9a-f]{64}\.json|campaigns\/[\w-]+\/(campaign|revelation-map|progress)\.json)$/;
 
 /** `dir/name.ext` →`dir/name.garn-<hash8>.ext` (spec §11.6). */
 function hashedName(path: string, sha256: string): string {

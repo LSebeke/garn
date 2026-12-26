@@ -19,6 +19,7 @@ export function connectionSentence(
   format: Format,
 ): string {
   const data = { from: name(c.from), to: name(c.to), label: c.label };
+  if (c.type === 'clue') return format(`${KEY}.clue${c.label ? '' : 'Unlabelled'}`, data);
   if (c.type !== 'free') return format(`${KEY}.${c.type}`, data);
   const shape = c.direction === 'mutual' ? 'mutual' : 'directed';
   return format(`${KEY}.${shape}${c.label ? '' : 'Unlabelled'}`, data);

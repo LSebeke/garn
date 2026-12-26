@@ -74,10 +74,11 @@ describe('exportBackup', () => {
         expect(text(bytes)).toBe(files.contents.get(`${id}/${path.slice(6)}`));
   });
 
-  it('includes Adventures, Campaigns and Revelation Maps', async () => {
+  it('includes Adventures, Campaigns, Revelation Maps and Progress, and imports them', async () => {
     const { files, store, id, c2 } = await canonWithHistory();
     await store.writeCampaign({ id: 'camp', name: 'C', closed: false, createdAt: '2026-01-01' });
     await store.writeRevelationMap('camp', { elements: ['a'] });
+    await store.writeProgress('camp', { clues: ['c'] });
     await store.writeAdventure({ id: 'adv', name: 'A', campaignId: 'camp', base: c2, head: c2 });
     const c3 = await store.commit({
       snapshot: snap(el('a'), el('c')),
@@ -94,6 +95,10 @@ describe('exportBackup', () => {
     expect(backup.entries.has('canon/refs/adventures/adv.json')).toBe(true);
     expect(backup.entries.has('canon/campaigns/camp/campaign.json')).toBe(true);
     expect(backup.entries.has('canon/campaigns/camp/revelation-map.json')).toBe(true);
+
+    const other = createMemoryFiles();
+    await importArchive({ files: other, assets: memoryAssets(), entries: backup.entries });
+    expect(await (await openCanon(other, id)).readProgress('camp')).toEqual({ clues: ['c'] });
   });
 
   it('bundles referenced Data files with SHA-256, skipping core/system/module paths', async () => {

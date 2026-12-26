@@ -221,7 +221,7 @@ describe('editing Connections', () => {
     expect(connection(owns)).toMatchObject({ type: 'owns', direction: 'directed' });
   });
 
-  it('connection.cycleType steps through the valid types, then free-form', async () => {
+  it('connection.cycleType steps through the valid types, then Clue, then free-form', async () => {
     const { add, create, registry, connection } = setup();
     await add('chest', 'item');
     await add('gareth', 'location');
@@ -230,10 +230,30 @@ describe('editing Connections', () => {
     await registry.run('connection.cycleType', { id });
     expect(connection(id)).toMatchObject({ type: 'locatedIn', direction: 'directed' });
     await registry.run('connection.cycleType', { id });
+    expect(connection(id)).toMatchObject({ type: 'clue', direction: 'directed' });
+    await registry.run('connection.cycleType', { id });
     expect(connection(id)).toMatchObject({ type: 'free' });
     const other = await create({ from: 'chest', to: 'note' });
     await registry.run('connection.cycleType', { id: other });
-    expect(connection(other)).toMatchObject({ type: 'free' });
+    expect(connection(other)).toMatchObject({ type: 'clue' });
+  });
+
+  it('a Clue keeps its label, is never mutual, and may repeat between the same pair', async () => {
+    const { add, create, registry, connection } = setup();
+    await add('corpse', 'event');
+    await add('cave', 'location');
+    const clue = { from: 'corpse', to: 'cave', type: 'clue' as const };
+    const id = await create({ ...clue, label: ' Salt crust ' });
+    expect(connection(id)).toMatchObject({ ...clue, label: 'Salt crust', direction: 'directed' });
+    expect(await create({ ...clue, label: 'Salt crust' })).not.toBe(id);
+    await registry.run('connection.setLabel', { id, label: 'Salt' });
+    await registry.run('connection.toggleDirection', { id });
+    expect(connection(id)).toMatchObject({ label: 'Salt', direction: 'directed' });
+    await registry.run('connection.setType', { id, type: 'free' });
+    expect(connection(id)).toMatchObject({ type: 'free', label: 'Salt' });
+    await expect(create({ ...clue, direction: 'mutual' })).rejects.toThrow(/never mutual/);
+    // Untyped Connections never become Clues on their own (v1.1 §F.3).
+    expect(connection(await create({ from: 'cave', to: 'corpse' }))?.type).toBe('takesPlaceAt');
   });
 
   it('connection.setType sets one of typeOptions (Connection Detail select)', async () => {
@@ -242,7 +262,7 @@ describe('editing Connections', () => {
     await add('fest', 'event');
     const id = await create({ from: 'alrik', to: 'fest', direction: 'mutual', label: 'x' });
     const c = connection(id);
-    expect(c && typeOptions(workingCopy.records(), c)).toEqual(['presentAt', 'free']);
+    expect(c && typeOptions(workingCopy.records(), c)).toEqual(['presentAt', 'clue', 'free']);
     await registry.run('connection.setType', { id, type: 'presentAt' });
     expect(connection(id)).toMatchObject({ type: 'presentAt', direction: 'directed' });
     await registry.run('connection.setType', { id, type: 'presentAt' });
@@ -296,7 +316,7 @@ describe('editing Connections', () => {
     expect(connection(loop)?.type).toBe('locatedIn');
     const back = await create({ from: 'inn', to: 'realm', type: 'free' });
     await registry.run('connection.cycleType', { id: back });
-    expect(connection(back)?.type).toBe('free');
+    expect(connection(back)?.type).toBe('clue');
   });
 
   it('connection.flip reverses a Behavioural Connection only when the reversed pair is valid', async () => {

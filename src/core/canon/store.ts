@@ -89,6 +89,9 @@ export interface CanonStore {
   /** `campaigns/<id>/revelation-map.json`, opaque here (spec §11.5). Unversioned. */
   writeRevelationMap(campaignId: string, map: JsonValue): Promise<void>;
   readRevelationMap(campaignId: string): Promise<JsonValue | null>;
+  /** `campaigns/<id>/progress.json`, opaque here (docs/spec/story-points.md). Unversioned. */
+  writeProgress(campaignId: string, progress: JsonValue): Promise<void>;
+  readProgress(campaignId: string): Promise<JsonValue | null>;
 }
 
 /** `campaigns/<id>/campaign.json` (spec §11.1); `formatVersion` is added on disk. */
@@ -161,6 +164,7 @@ function storeFor(files: CanonFiles, stored: Manifest, options: FormatOptions): 
   const commitPath = (hash: string) => `${root}/commits/${hash}.json`;
   const adventurePath = (id: string) => `${root}/refs/adventures/${id}.json`;
   const campaignPath = (id: string) => `${root}/campaigns/${id}/campaign.json`;
+  const progressPath = (id: string) => `${root}/campaigns/${id}/progress.json`;
   const revelationMapPath = (id: string) => `${root}/campaigns/${id}/revelation-map.json`;
 
   let readOnly = false;
@@ -320,6 +324,16 @@ function storeFor(files: CanonFiles, stored: Manifest, options: FormatOptions): 
 
     async readRevelationMap(campaignId) {
       const text = await files.read(revelationMapPath(campaignId));
+      return text === null ? null : (JSON.parse(text) as JsonValue);
+    },
+
+    async writeProgress(campaignId, progress) {
+      await beginWrite();
+      await files.write(progressPath(campaignId), canonicalJson(progress));
+    },
+
+    async readProgress(campaignId) {
+      const text = await files.read(progressPath(campaignId));
       return text === null ? null : (JSON.parse(text) as JsonValue);
     },
   };

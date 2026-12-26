@@ -41,6 +41,8 @@ export interface ElementData {
   fields?: ClassFields;
   /** GM-only Tags, never shown to players (§4). Garn-owned. */
   tags?: string[];
+  /** Story Point (docs/spec/story-points.md): a planned stop of the Story. Garn-owned. */
+  storyPoint?: true;
   /**
    * Status (§4, `status.ts`), absent = the class default. Garn-owned for Ghosts and Events;
    * mirrors Foundry for a Materialized Person/Creature (`dead`) and Quest (quest `status`).

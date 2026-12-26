@@ -2,6 +2,7 @@
   /** Player Canvas Connection (spec §9): the GM edge's geometry and label, read-only. */
   import { BaseEdge, EdgeLabel, useStore, type EdgeProps, type InternalNode } from '@xyflow/svelte';
   import { getContext } from 'svelte';
+  import { takesLabel } from '../../core/connections';
   import { facingAnchor, type Box } from '../canvas/flow-edges';
   import { PLAYER_CANVAS_CONTEXT, type PlayerCanvasContext } from './context';
   import type { PlayerEdge } from './player-flow';
@@ -14,11 +15,17 @@
     void store.nodes;
     return store.nodeLookup.get(id);
   };
-  const behavioural = $derived(data?.type !== 'free');
+  const behavioural = $derived(!takesLabel(data?.type));
+  const kind = $derived(behavioural ? 'behavioural' : data?.type);
   const text = $derived(
     behavioural
       ? ctx.localize(`GARN.Connection.Type.${data?.type}`)
-      : data?.label || (data?.direction === 'mutual' ? '—' : '→'),
+      : data?.label ||
+          (data?.type === 'clue'
+            ? ctx.localize('GARN.Connection.Type.clue')
+            : data?.direction === 'mutual'
+              ? '—'
+              : '→'),
   );
   const box = (node: InternalNode | undefined): Box | undefined =>
     node && {
@@ -48,20 +55,16 @@
 </script>
 
 {#if geometry}
-  <BaseEdge
-    {id}
-    path={geometry.path}
-    {markerEnd}
-    class={['garn-edge', behavioural ? 'behavioural' : 'free']}
-  />
+  <BaseEdge {id} path={geometry.path} {markerEnd} class={['garn-edge', kind]} />
   <EdgeLabel
     x={geometry.x}
     y={geometry.y}
-    class={['garn-edge-label', 'garn-player-edge-label', behavioural ? 'behavioural' : 'free']}
+    class={['garn-edge-label', 'garn-player-edge-label', kind]}
     data-garn-player-edge={id}
     data-garn-edge-from={source}
     data-garn-edge-to={target}
   >
+    {#if data?.type === 'clue'}<i class="fa-solid fa-magnifying-glass"></i>{/if}
     {data?.direction === 'mutual' ? '⟷ ' : ''}{text}
   </EdgeLabel>
 {/if}

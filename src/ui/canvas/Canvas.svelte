@@ -915,6 +915,14 @@
     {/if}
     <button
       type="button"
+      title={ctx.title('storyPoint.open')}
+      onclick={() => run('storyPoint.open', {})}
+      data-garn-action="story-points"
+    >
+      <i class="fa-solid fa-flag"></i>
+    </button>
+    <button
+      type="button"
       title="{ctx.localize('GARN.Canvas.Search')} (Ctrl+F)"
       onclick={() => {
         connectFrom = undefined;

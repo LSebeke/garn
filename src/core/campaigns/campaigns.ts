@@ -6,6 +6,7 @@
 import { newCanonId, type Campaign } from '../canon';
 import type { History } from '../history';
 import type { WorkingCopy } from '../working-copy';
+import { parseProgress, serializeProgress, type Progress } from './progress';
 import { parseRevelationMap, serializeRevelationMap, type RevelationMap } from './revelation-map';
 
 export interface CampaignsDeps {
@@ -54,6 +55,10 @@ export interface Campaigns {
   readRevelationMap(campaignId: string): Promise<RevelationMap>;
   /** Overwrite the map. Refused for a closed Campaign unless it is the one checked out. */
   writeRevelationMap(campaignId: string, map: RevelationMap): Promise<void>;
+  /** What the party has found and visited (docs/spec/story-points.md). */
+  readProgress(campaignId: string): Promise<Progress>;
+  /** Overwrite it; refused like `writeRevelationMap`. */
+  writeProgress(campaignId: string, progress: Progress): Promise<void>;
   /** The Campaign of the checked-out Adventure; `null` under main or unbound. */
   checkedOutCampaign(): Promise<Campaign | null>;
   /** `adventure.start`: branch from clean main's head and check the Adventure out. */
@@ -110,6 +115,13 @@ export function createCampaigns(deps: CampaignsDeps): Campaigns {
     return (await requireCanon()).getAdventure(checkout.adventure);
   }
 
+  /** Closed Campaigns are read-only, unless checked out: a running Adventure plays out. */
+  async function requireWritable(campaignId: string) {
+    const campaign = await requireCampaign(campaignId);
+    if (campaign.closed && (await checkedOutAdventure())?.campaignId !== campaignId)
+      throw new Error(`Garn: Campaign "${campaign.name}" is closed; its map is read-only`);
+  }
+
   const campaigns: Campaigns = {
     async create({ name }) {
       const canon = await requireCanon();
@@ -138,10 +150,18 @@ export function createCampaigns(deps: CampaignsDeps): Campaigns {
     },
 
     async writeRevelationMap(campaignId, map) {
-      const campaign = await requireCampaign(campaignId);
-      if (campaign.closed && (await checkedOutAdventure())?.campaignId !== campaignId)
-        throw new Error(`Garn: Campaign "${campaign.name}" is closed; its map is read-only`);
+      await requireWritable(campaignId);
       await (await requireCanon()).writeRevelationMap(campaignId, serializeRevelationMap(map));
+    },
+
+    async readProgress(campaignId) {
+      await requireCampaign(campaignId);
+      return parseProgress(await (await requireCanon()).readProgress(campaignId));
+    },
+
+    async writeProgress(campaignId, progress) {
+      await requireWritable(campaignId);
+      await (await requireCanon()).writeProgress(campaignId, serializeProgress(progress));
     },
 
     async checkedOutCampaign() {

@@ -5,6 +5,7 @@
  */
 import type { RevealKind } from '../../core/campaigns';
 import { togglesDirection, type Connection } from '../../core/connections';
+import { canBeStoryPoint } from '../../core/story-points/story-points';
 import {
   appearanceBlock,
   elementClass,
@@ -67,7 +68,14 @@ function toggle(deps: MenuDeps, kind: Exclude<RevealKind, 'playerNote'>, id: str
 }
 
 export function nodeMenu(
-  el: { id: string; class: ElementClassId; name: string; uuid?: string; infoBlocks?: InfoBlock[] },
+  el: {
+    id: string;
+    class: ElementClassId;
+    name: string;
+    uuid?: string;
+    infoBlocks?: InfoBlock[];
+    storyPoint?: true;
+  },
   deps: MenuDeps,
 ): MenuEntry[] {
   const { id } = el;
@@ -78,6 +86,16 @@ export function nodeMenu(
   entries.push(command(deps, 'reveal.showToPlayers', { id }));
   if (hasStatus(el.class))
     entries.push({ ...command(deps, 'element.toggleStatus', { id }), action: 'status' });
+  // Player Characters are never Story Points (docs/spec/story-points.md).
+  if (canBeStoryPoint(el.class))
+    entries.push(
+      command(
+        deps,
+        'storyPoint.mark',
+        { ids, marked: !el.storyPoint },
+        el.storyPoint ? 'GARN.StoryPoint.Unmark' : 'GARN.StoryPoint.Mark',
+      ),
+    );
   entries.push(command(deps, 'element.openDetail', { id }));
   // v1.1 §C.1: Element Detail with a new Info Block, its name field focused.
   entries.push({

@@ -1,13 +1,14 @@
 <script lang="ts">
   /**
    * Connection Detail (v1.1 §F.2): both endpoints (each opens its Element Detail), the label
-   * inline (free-form only), type and direction selects, Reverse, the eye, Notes (GM-only
+   * inline (free-form and Clue), type and direction selects, Reverse, the eye, Notes (GM-only
    * rich text in Foundry's ProseMirror editor) and Delete with a confirmation. All commands.
    */
   import { untrack } from 'svelte';
   import {
     connectionSentence,
     readConnection,
+    takesLabel,
     typeOptions,
     type ConnectionDirection,
     type ConnectionType,
@@ -95,7 +96,7 @@
       </div>
     </DetailSection>
     <DetailSection>
-      {#if free}
+      {#if takesLabel(connection.type)}
         <label class="field">
           <span>{ctx.localize('GARN.ConnectionDetail.Label')}</span>
           <input

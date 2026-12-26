@@ -7,6 +7,7 @@ import {
   connectionRecord,
   otherDirection,
   readConnection,
+  takesLabel,
   togglesDirection,
   type Connection,
   type ConnectionData,
@@ -36,7 +37,7 @@ export interface ConnectionCommandDeps {
 }
 
 const isType = (t: unknown): t is ConnectionType =>
-  t === 'free' || (BEHAVIOURAL_TYPES as readonly unknown[]).includes(t);
+  t === 'free' || t === 'clue' || (BEHAVIOURAL_TYPES as readonly unknown[]).includes(t);
 
 export function connectionCommands(deps: ConnectionCommandDeps): Command[] {
   /** Validate and write `data` as Connection `id`, replacing what it conflicts with. */
@@ -93,7 +94,7 @@ export function connectionCommands(deps: ConnectionCommandDeps): Command[] {
         to,
         type,
         direction: mutual ? 'mutual' : 'directed',
-        label: type === 'free' ? (args.label ?? '').trim() : '',
+        label: takesLabel(type) ? (args.label ?? '').trim() : '',
       };
       const duplicate = check(wc.records(), data).ok && duplicateOf(wc.records(), data);
       if (duplicate) return { id: duplicate.id };
@@ -109,7 +110,7 @@ export function connectionCommands(deps: ConnectionCommandDeps): Command[] {
     available: (ctx) => ctx.isGM,
     async run({ id, label }) {
       const c = existing(id);
-      if (c.type !== 'free') return;
+      if (!takesLabel(c.type)) return;
       await deps.workingCopy().set([connectionRecord(id, { ...strip(c), label: label.trim() })]);
     },
   };
@@ -150,7 +151,7 @@ export function connectionCommands(deps: ConnectionCommandDeps): Command[] {
       ...strip(c),
       type,
       direction: type === 'free' ? c.direction : 'directed',
-      label: type === 'free' ? c.label : '',
+      label: takesLabel(type) ? c.label : '',
     });
   }
 

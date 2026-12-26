@@ -22,6 +22,8 @@ export interface ElementNodeData extends Record<string, unknown> {
   hidden?: number;
   /** Focus Pin (§10.6). */
   pinned?: boolean;
+  /** Story Point (docs/spec/story-points.md): flag on the card. */
+  storyPoint?: boolean;
   /** Shown despite the filters (Search jump, new Node, "+N"): "filtered" marker (§10.8). */
   filtered?: boolean;
 }
@@ -52,6 +54,7 @@ function sameNode(a: ElementNode, b: ElementNode) {
     a.data.restoredFrom === b.data.restoredFrom &&
     a.data.hidden === b.data.hidden &&
     a.data.pinned === b.data.pinned &&
+    a.data.storyPoint === b.data.storyPoint &&
     a.data.filtered === b.data.filtered
   );
 }
@@ -99,6 +102,7 @@ export function toFlowNodes(
         ...(element.restoredFrom ? { restoredFrom: element.restoredFrom } : {}),
         ...(hidden ? { hidden } : {}),
         ...(pinned ? { pinned: true } : {}),
+        ...(element.storyPoint ? { storyPoint: true } : {}),
         ...(marked ? { filtered: true } : {}),
       },
     };

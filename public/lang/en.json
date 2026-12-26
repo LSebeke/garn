@@ -171,6 +171,15 @@
       },
       "legend": {
         "toggle": "Show/hide the canvas legend"
+      },
+      "storyPoint": {
+        "open": "Open Story Points",
+        "mark": "Mark as Story Point",
+        "setCurrent": "Make current Story Point",
+        "setVisited": "Mark Story Point as visited"
+      },
+      "clue": {
+        "setFound": "Mark Clue as found"
       }
     },
     "Source": {
@@ -271,7 +280,8 @@
         "owns": "owns",
         "presentAt": "present at",
         "locatedIn": "located in",
-        "takesPlaceAt": "takes place at"
+        "takesPlaceAt": "takes place at",
+        "clue": "clue to"
       },
       "Point": {
         "out": "Outgoing",
@@ -286,7 +296,9 @@
         "owns": "{from} owns {to}",
         "presentAt": "{from} is present at {to}",
         "locatedIn": "{from} is located in {to}",
-        "takesPlaceAt": "{from} takes place at {to}"
+        "takesPlaceAt": "{from} takes place at {to}",
+        "clue": "{from}: {label} (clue to {to})",
+        "clueUnlabelled": "{from} holds a clue to {to}"
       }
     },
     "Canon": {
@@ -652,6 +664,33 @@
       "Modifiers": "Modifiers (digits, right-drag release)",
       "Foundry": "Foundry keybindings",
       "None": "None"
+    },
+    "StoryPoint": {
+      "Title": "Story Points",
+      "Badge": "Story Point",
+      "Mark": "Mark as Story Point",
+      "Unmark": "Unmark Story Point",
+      "Empty": "No Story Points yet. Right-click a card on the World Canvas: \"Mark as Story Point\".",
+      "NoCurrent": "No current Story Point. Activate a Scene or pick a Story Point on the left.",
+      "NeedsAdventure": "Start an Adventure to track Clues and Story Points.",
+      "Now": "Now",
+      "Preview": "Preview",
+      "MakeCurrent": "Now here",
+      "Visited": "visited",
+      "Current": "current",
+      "Known": "known: a Clue to it was found",
+      "Unknown": "unknown",
+      "Missed": "The party was at a Clue to this, but found none",
+      "Present": "Present",
+      "CluesHere": "Clues here",
+      "NoClues": "No Clues here.",
+      "LeadsHere": "Leads here",
+      "NothingLeads": "No Clue leads here.",
+      "Unlabelled": "(no label)",
+      "At": "at {name}",
+      "Found": "Found",
+      "RevealClue": "Reveal: players see the Clue and both of its ends",
+      "HideClue": "Un-reveal the Clue"
     }
   }
 }

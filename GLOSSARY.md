@@ -39,6 +39,18 @@ _Avoid_: merge Revelation Maps, merge Campaigns
 
 **Node**: The representation of one Story Element on a World Canvas. Where Nodes sit is part of the Canon, so every World and Adventure starts from the same layout.
 
+**Story Point**: A Story Element the GM has marked as a planned stop of the Story, usually an Event or Location the party can reach. Player Characters can't be one. The mark is part of the Canon and never shown to players. (German: Knotenpunkt.)
+_Avoid_: Node (that is the card on the canvas), scene, waypoint
+
+**Current Story Point**: The Story Point the party is at. Follows the active Foundry Scene; the GM can change it. One per Campaign.
+
+**Clue**: A directed, labelled Connection from the Story Element where something can be found to the Story Element it points to. (German: Hinweis.)
+_Avoid_: hint, lead
+
+**Found**: The GM's private tick that the party has found a Clue. Not a Reveal: players see nothing, and neither end is Revealed. A Story Point is **known** once a Clue to it is Found, and **visited** once it has been the Current Story Point.
+
+**Progress**: Every Found Clue, every visited Story Point and the Current Story Point of one Campaign. Belongs to the Campaign, not the Canon, like the Revelation Map.
+
 **Connection Notes**: The GM's private notes on one Connection. Never shown to players, never Revealed.
 
 **Portrait**: The image a Story Element shows (sheet image and token). For a Person or Creature whose Appearance is not Revealed, players see the hooded image while the real Portrait waits.

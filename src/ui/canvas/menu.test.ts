@@ -30,6 +30,7 @@ describe('Node context menu (spec §8 Controls, §10.3)', () => {
       'GARN.Reveal.RevealAppearance',
       'T(reveal.showToPlayers)',
       'T(element.toggleStatus)',
+      'GARN.StoryPoint.Mark',
       'T(element.openDetail)',
       'GARN.Detail.AddInfoBlockMenu',
       'T(element.openSheet)',
@@ -42,6 +43,18 @@ describe('Node context menu (spec §8 Controls, §10.3)', () => {
       command: 'reveal.element',
       args: { id: 'a', revealed: true },
     });
+  });
+
+  it('Story Point: marks the selection, unmarks a marked one, never on a Player Character', () => {
+    const item = (el: Parameters<typeof nodeMenu>[0], selection: string[] = []) =>
+      nodeMenu(el, deps({ selection })).find((e) => e.command === 'storyPoint.mark');
+    const a = { id: 'a', class: 'event', name: 'A' } as const;
+    expect(item(a, ['a', 'b'])?.args).toEqual({ ids: ['a', 'b'], marked: true });
+    expect(item({ ...a, storyPoint: true })).toMatchObject({
+      label: 'GARN.StoryPoint.Unmark',
+      args: { ids: ['a'], marked: false },
+    });
+    expect(item({ ...a, class: 'playerCharacter' })).toBeUndefined();
   });
 
   it('a Person whose Appearance block was deleted: no Appearance toggle (v1.1 §C.2)', () => {

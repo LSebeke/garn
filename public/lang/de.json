@@ -171,6 +171,15 @@
       },
       "legend": {
         "toggle": "Canvas-Legende ein-/ausblenden"
+      },
+      "storyPoint": {
+        "open": "Knotenpunkte öffnen",
+        "mark": "Als Knotenpunkt markieren",
+        "setCurrent": "Zum aktuellen Knotenpunkt machen",
+        "setVisited": "Knotenpunkt als besucht markieren"
+      },
+      "clue": {
+        "setFound": "Hinweis als gefunden markieren"
       }
     },
     "Source": {
@@ -271,7 +280,8 @@
         "owns": "besitzt",
         "presentAt": "anwesend bei",
         "locatedIn": "befindet sich in",
-        "takesPlaceAt": "findet statt in"
+        "takesPlaceAt": "findet statt in",
+        "clue": "Hinweis auf"
       },
       "Point": {
         "out": "Ausgehend",
@@ -286,7 +296,9 @@
         "owns": "{from} besitzt {to}",
         "presentAt": "{from} ist anwesend bei {to}",
         "locatedIn": "{from} befindet sich in {to}",
-        "takesPlaceAt": "{from} findet in {to} statt"
+        "takesPlaceAt": "{from} findet in {to} statt",
+        "clue": "{from}: {label} (Hinweis auf {to})",
+        "clueUnlabelled": "{from} enthält einen Hinweis auf {to}"
       }
     },
     "Canon": {
@@ -652,6 +664,33 @@
       "Modifiers": "Modifikatoren (Ziffern, Loslassen beim Rechtsziehen)",
       "Foundry": "Foundry-Tastenbelegung",
       "None": "Keine"
+    },
+    "StoryPoint": {
+      "Title": "Knotenpunkte",
+      "Badge": "Knotenpunkt",
+      "Mark": "Als Knotenpunkt markieren",
+      "Unmark": "Knotenpunkt-Markierung entfernen",
+      "Empty": "Noch keine Knotenpunkte. Rechtsklick auf eine Karte in der Weltleinwand: „Als Knotenpunkt markieren“.",
+      "NoCurrent": "Kein aktueller Knotenpunkt. Aktiviere eine Szene oder wähle links einen Knotenpunkt.",
+      "NeedsAdventure": "Starte ein Abenteuer, um Hinweise und Knotenpunkte abzuhaken.",
+      "Now": "Jetzt",
+      "Preview": "Vorschau",
+      "MakeCurrent": "Jetzt hier",
+      "Visited": "besucht",
+      "Current": "aktuell",
+      "Known": "bekannt: ein Hinweis darauf wurde gefunden",
+      "Unknown": "unbekannt",
+      "Missed": "Die Gruppe war an einem Hinweis hierauf, hat aber keinen gefunden",
+      "Present": "Anwesend",
+      "CluesHere": "Hinweise hier",
+      "NoClues": "Keine Hinweise hier.",
+      "LeadsHere": "Führt hierher",
+      "NothingLeads": "Kein Hinweis führt hierher.",
+      "Unlabelled": "(ohne Beschriftung)",
+      "At": "bei {name}",
+      "Found": "Gefunden",
+      "RevealClue": "Revealen: Die Spieler sehen den Hinweis und beide Enden",
+      "HideClue": "Reveal des Hinweises zurücknehmen"
     }
   }
 }

@@ -7,6 +7,7 @@
   import { fail } from './actions';
   import { BaseEdge, EdgeLabel, useStore, type EdgeProps, type InternalNode } from '@xyflow/svelte';
   import { getContext } from 'svelte';
+  import { takesLabel } from '../../core/connections';
   import { CANVAS_CONTEXT, type CanvasContext } from './context';
   import { facingAnchor, type Box, type ConnectionEdge } from './flow-edges';
 
@@ -23,11 +24,17 @@
   const sourceNode = $derived(internal(source));
   const targetNode = $derived(internal(target));
   const editing = $derived($pipeline.step === 'connection' && $pipeline.id === id);
-  const behavioural = $derived(data?.type !== 'free');
+  const behavioural = $derived(!takesLabel(data?.type));
+  const kind = $derived(behavioural ? 'behavioural' : data?.type);
   const text = $derived(
     behavioural
       ? ctx.localize(`GARN.Connection.Type.${data?.type}`)
-      : data?.label || (data?.direction === 'mutual' ? '—' : '→'),
+      : data?.label ||
+          (data?.type === 'clue'
+            ? ctx.localize('GARN.Connection.Type.clue')
+            : data?.direction === 'mutual'
+              ? '—'
+              : '→'),
   );
 
   const box = (node: InternalNode | undefined): Box | undefined =>
@@ -97,13 +104,13 @@
     path={geometry.path}
     {markerEnd}
     interactionWidth={16}
-    class={['garn-edge', behavioural ? 'behavioural' : 'free', selected && 'selected']}
+    class={['garn-edge', kind, selected && 'selected']}
   />
   <EdgeLabel
     x={geometry.x}
     y={geometry.y}
     selectEdgeOnClick
-    class={['garn-edge-label', behavioural ? 'behavioural' : 'free', selected && 'selected']}
+    class={['garn-edge-label', kind, selected && 'selected']}
     data-garn-edge={id}
     data-garn-edge-type={data?.type}
     data-garn-edge-direction={data?.direction}
@@ -126,6 +133,7 @@
           <button
             type="button"
             onmousedown={(e) => e.preventDefault()}
+            disabled={data?.type === 'clue'}
             onclick={toggleDirection}
             data-garn-toggle-direction
           >
@@ -149,6 +157,7 @@
         {/if}
       </div>
     {:else}
+      {#if data?.type === 'clue'}<i class="fa-solid fa-magnifying-glass"></i>{/if}
       {data?.direction === 'mutual' ? '⟷ ' : ''}{text}
     {/if}
   </EdgeLabel>
@@ -162,6 +171,11 @@
   :global(.garn-edge.behavioural.svelte-flow__edge-path) {
     stroke: #b07a10;
     stroke-width: 2;
+  }
+  :global(.garn-edge.clue.svelte-flow__edge-path) {
+    stroke: #1f7a78;
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
   }
   :global(.garn-edge.selected.svelte-flow__edge-path) {
     stroke: #2b6cb0;
@@ -180,6 +194,10 @@
   :global(.garn-edge-label.behavioural) {
     font-style: italic;
     color: #7a5208;
+  }
+  :global(.garn-edge-label.clue) {
+    color: #155e5c;
+    border-color: #1f7a78;
   }
   :global(.garn-edge-label.selected) {
     border-color: #2b6cb0;

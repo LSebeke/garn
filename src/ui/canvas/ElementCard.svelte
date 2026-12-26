@@ -77,6 +77,13 @@
   <div class="body">
     <div class="cls-row">
       <span class="cls">{ctx.localize(classLabelKey(data.class))}</span>
+      {#if data.storyPoint}
+        <i
+          class="fa-solid fa-flag story-point"
+          title={ctx.localize('GARN.StoryPoint.Badge')}
+          data-garn-story-point
+        ></i>
+      {/if}
       {#if data.restoredFrom}
         <i
           class="fa-solid fa-clock-rotate-left restored"
@@ -249,6 +256,12 @@
   }
   .garn-card.selected {
     outline: 2px solid #2b6cb0;
+  }
+  .story-point {
+    flex: none;
+    margin-left: auto;
+    font-size: 10px;
+    color: #1f7a78;
   }
   .restored {
     flex: none;

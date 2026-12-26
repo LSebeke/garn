@@ -88,6 +88,7 @@ import { createOwns, type Owns } from './core/owns';
 import { createPlayerNotes, playerNoteCommands } from './core/player-notes';
 import { hoodImage, lookWriter, type LookStage } from './core/portrait';
 import { createReveal, revealCommands } from './core/reveal';
+import { createTracker, storyPointCommands } from './core/story-points';
 import { canonCommands } from './ui/canon/commands';
 import { canvasBridge } from './ui/canvas/bridge';
 import { canvasUiCommands } from './ui/canvas/commands';
@@ -98,6 +99,7 @@ import { createMergeUi } from './ui/merge/ui';
 import { mountProseEditor } from './adapter/prose-editor';
 import { detailUiCommands } from './ui/detail/commands';
 import type { DetailContext } from './ui/detail/context';
+import { storyPointUiCommands } from './ui/story-points/commands';
 import { playerCanvasCommands } from './ui/player-canvas/commands';
 import type { PlayerCanvasContext } from './ui/player-canvas/context';
 import { createPlayerViewPublisher, parsePlayerView } from './core/player-view';
@@ -384,7 +386,11 @@ function getMerges(): Merges {
         applyResult: (result) => docRewriter.apply(result),
         sections: dsa5Sections,
         retagPlayerNotes: (from, to) => playerNotes.retag(from, to),
-        applyRevelationMap: (map) => reveal.applyMap(map),
+        applyRevelationMap: async (map) => {
+          await reveal.applyMap(map);
+          // The join wrote this Campaign's Progress too.
+          await tracker.refresh();
+        },
       }),
     };
   return merges.merges;
@@ -433,6 +439,13 @@ const reveal = createReveal({
   refreshPages: (ids) => connectionsPages.refresh(ids),
 });
 setRevelationMapApplier((map) => reveal.applyMap(map));
+/** Story Points (docs/spec/story-points.md): found Clues, visited and current Story Points. */
+const tracker = createTracker({
+  records: () => workingCopy().records(),
+  adventure: adventureCheckedOut,
+  campaigns: () => getSession().campaigns,
+  sceneElement: () => activeScene(game.scenes?.active as never)?.sceneOf,
+});
 /** Player Notes (spec §9): players' writes go over the socket to the active GM. */
 const playerNotes = createPlayerNotes({
   workingCopy,
@@ -691,6 +704,8 @@ for (const command of [
     relay: (name, args) => socketRelay.relay(name, args),
   }),
   ...detailUiCommands(detailContext),
+  ...storyPointCommands(tracker, workingCopy),
+  ...storyPointUiCommands(() => ({ ...detailContext(), tracker })),
   ...adoptCommands(adopt),
 ])
   registry.register(command);
@@ -810,6 +825,11 @@ Hooks.once('ready', async () => {
     for (const op of ['create', 'update', 'delete'])
       Hooks.on(`${op}${doc}` as never, playerCanvasChanged as never);
   getSession().workingCopy.watch((change) => change.binding && setTimeout(refreshQuietly, 500));
+  // Another Campaign (or none) after a checkout. Late for the same reason as above.
+  if (game.user?.isGM)
+    getSession().workingCopy.watch(
+      (change) => change.binding && setTimeout(() => void tracker.refresh().catch(() => {}), 500),
+    );
   registerConnectionsPageHooks(connectionsPages, {
     on: (hook, fn) => void Hooks.on(hook as never, fn as never),
     isActiveGM: () => isActiveGM(game as never),
@@ -823,6 +843,11 @@ Hooks.once('ready', async () => {
     isActiveGM: () => isActiveGM(game as never),
   });
   registerFocusHooks(focus, { on: (hook, fn) => void Hooks.on(hook as never, fn as never) });
+  // The current Story Point follows the active Scene; one client writes it.
+  focus.subscribe((reason) => {
+    if (reason === 'scene' && isActiveGM(game as never))
+      tracker.followScene().catch((error: unknown) => console.error(error));
+  });
   registerSceneBar({
     on: (hook, fn) => void Hooks.on(hook as never, fn as never),
     isGM: () => game.user?.isGM ?? false,
@@ -866,5 +891,6 @@ Hooks.once('ready', async () => {
 Hooks.on('getSceneControlButtons', (controls) => {
   addGarnSceneControl(controls as unknown as SceneControls, {
     run: (name) => registry.run(name),
+    isGM: game.user?.isGM ?? false,
   });
 });

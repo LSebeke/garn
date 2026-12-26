@@ -3,12 +3,13 @@
  * `from`/`to` are element ids (merge.ts `CONNECTION_ENDPOINTS`). A directed Connection
  * points from → to; a mutual one has no direction (from/to is then just an order).
  * Behavioural types are always directed and carry no label (fixed localised phrases).
+ * A Clue (docs/spec/story-points.md) is directed and labelled: found at `from`, points to `to`.
  */
 import type { CanonRecord, JsonObject } from '../canon';
 
 export const BEHAVIOURAL_TYPES = ['owns', 'presentAt', 'locatedIn', 'takesPlaceAt'] as const;
 export type BehaviouralType = (typeof BEHAVIOURAL_TYPES)[number];
-export type ConnectionType = BehaviouralType | 'free';
+export type ConnectionType = BehaviouralType | 'clue' | 'free';
 
 export type ConnectionDirection = 'directed' | 'mutual';
 
@@ -16,7 +17,7 @@ export type ConnectionDirection = 'directed' | 'mutual';
 export const otherDirection = (d: ConnectionDirection): ConnectionDirection =>
   d === 'mutual' ? 'directed' : 'mutual';
 
-/** Only free-form Connections toggle directed ⇄ mutual: Behavioural ones are directed. */
+/** Only free-form Connections toggle directed ⇄ mutual: Behavioural ones and Clues are directed. */
 export const togglesDirection = (c: Pick<ConnectionData, 'type'>): boolean => c.type === 'free';
 
 export interface ConnectionData {
@@ -24,7 +25,7 @@ export interface ConnectionData {
   to: string;
   type: ConnectionType;
   direction: ConnectionDirection;
-  /** Free-form only: verb phrase (directed) or plural predicate (mutual). */
+  /** Free-form: verb phrase (directed) or plural predicate (mutual). Clue: what the party finds. */
   label: string;
   /**
    * GM-only rich text (HTML, v1.1 §F.2). Never in the Player View, on Connections pages or in
@@ -59,4 +60,9 @@ export function readConnection(record: CanonRecord | undefined): Connection | un
   };
 }
 
-export const isBehavioural = (type: ConnectionType): type is BehaviouralType => type !== 'free';
+export const isBehavioural = (type: ConnectionType): type is BehaviouralType =>
+  (BEHAVIOURAL_TYPES as readonly string[]).includes(type);
+
+/** Free-form Connections and Clues carry the GM's label; Behavioural ones a fixed phrase. */
+export const takesLabel = (type: ConnectionType | undefined): boolean =>
+  type === 'free' || type === 'clue';

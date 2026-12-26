@@ -120,6 +120,27 @@ describe('Join Campaigns (spec §11.5)', () => {
     expect(t.ownership).toEqual([]);
   });
 
+  it('confirm joins the Progress: Found and visited of both, the target stays where it is', async () => {
+    const t = await setup();
+    await t.campaigns.writeProgress(t.targetId, {
+      clues: ['c1'],
+      visited: ['inn'],
+      current: 'inn',
+    });
+    await t.campaigns.writeProgress(t.sourceId, { clues: ['c2'], visited: ['x'], current: 'x' });
+    await t.merges.join({ sourceId: t.sourceId, targetId: t.targetId });
+    await t.merges.confirmJoin();
+    expect(await t.campaigns.readProgress(t.targetId)).toEqual({
+      clues: ['c1', 'c2'],
+      visited: ['inn', 'x'],
+      current: 'inn',
+    });
+    // The source is closed now: read-only, like its map.
+    await expect(t.campaigns.writeProgress(t.sourceId, { clues: [], visited: [] })).rejects.toThrow(
+      /closed/,
+    );
+  });
+
   it('an override drops a source item from the result; closeSource: false keeps the source open', async () => {
     const t = await setup();
     await t.campaigns.writeRevelationMap(t.sourceId, map({ elements: ['el-gareth', 'el-ulf'] }));

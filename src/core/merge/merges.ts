@@ -33,7 +33,7 @@ import type { History } from '../history';
 import type { WorkingCopy } from '../working-copy';
 import { attribute, type CanonChange } from './attribution';
 import { joinRecords, joinResult, type JoinDraft } from './join';
-import type { RevelationMap } from '../campaigns';
+import { joinProgress, type RevelationMap } from '../campaigns';
 import { rowsOf, type Attribution, type MergeRow, type SheetSections } from './rows';
 
 /** Working Copy meta key of the merge draft. */
@@ -477,6 +477,14 @@ export function createMerges(deps: MergesDeps): Merges {
     const { target, source } = await joinMaps(d);
     const map = joinResult(workingCopy.records(), target, source, d.picks);
     await deps.campaigns.writeRevelationMap(d.targetId, map);
+    // One party now: what either group found or visited counts (docs/spec/story-points.md).
+    await deps.campaigns.writeProgress(
+      d.targetId,
+      joinProgress(
+        await deps.campaigns.readProgress(d.targetId),
+        await deps.campaigns.readProgress(d.sourceId),
+      ),
+    );
     // Re-tags this World's notes; copies on main and in other Adventures follow through merges.
     await deps.retagPlayerNotes?.(d.sourceId, d.targetId);
     if (d.closeSource) await deps.campaigns.close({ id: d.sourceId });

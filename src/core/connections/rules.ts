@@ -6,6 +6,7 @@ import type { Snapshot } from '../canon';
 import { readElement, type ElementClassId } from '../elements';
 import {
   BEHAVIOURAL_TYPES,
+  isBehavioural,
   readConnection,
   type BehaviouralType,
   type Connection,
@@ -83,6 +84,8 @@ export function check(records: Snapshot, data: ConnectionData, id?: string): Che
   if (!from || !to) return { ok: false, reason: 'missing endpoint' };
   if (data.direction === 'mutual')
     return { ok: false, reason: `${data.type} is directed, never mutual` };
+  // A Clue can sit on and point to any element, any number of times.
+  if (data.type === 'clue') return { ok: true, replaces: [] };
   if (!validTypes(from.class, to.class).includes(data.type))
     return { ok: false, reason: `${data.type} is not valid from ${from.class} to ${to.class}` };
   const others = connectionsIn(records).filter((c) => c.id !== id);
@@ -102,7 +105,7 @@ export function check(records: Snapshot, data: ConnectionData, id?: string): Che
         );
       case 'takesPlaceAt':
         return c.type === 'takesPlaceAt' && c.from === data.from;
-      case 'presentAt':
+      default:
         return false;
     }
   });
@@ -111,7 +114,7 @@ export function check(records: Snapshot, data: ConnectionData, id?: string): Che
 
 /** An existing Behavioural Connection identical to `data`, if any. */
 export function duplicateOf(records: Snapshot, data: ConnectionData): Connection | undefined {
-  if (data.type === 'free') return undefined;
+  if (!isBehavioural(data.type)) return undefined;
   return connectionsIn(records).find(
     (c) => c.type === data.type && c.from === data.from && c.to === data.to,
   );
@@ -119,7 +122,7 @@ export function duplicateOf(records: Snapshot, data: ConnectionData): Connection
 
 /**
  * The types Connection `c` can take, in cycle order: the valid Behavioural types for its
- * pair (directed, as stored) that pass `check`, then free-form. Empty if an endpoint is gone.
+ * pair (directed, as stored) that pass `check`, then Clue, then free-form. Empty if an endpoint is gone.
  */
 export function typeOptions(records: Snapshot, c: Connection): ConnectionType[] {
   const from = readElement(records.get(c.from));
@@ -130,6 +133,7 @@ export function typeOptions(records: Snapshot, c: Connection): ConnectionType[] 
     ...validTypes(from.class, to.class).filter(
       (type) => check(records, { ...data, type, direction: 'directed' }, id).ok,
     ),
+    'clue',
     'free',
   ];
 }
